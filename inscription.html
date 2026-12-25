@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion - HOTELIA</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #eaf5ff;
+      margin: 0;
+      padding: 25px;
+    }
+    .container {
+      max-width: 400px;
+      margin: 40px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+    }
+    h1 { color: #55a9f5; text-align: center; }
+    input, button {
+      width: 100%;
+      padding: 13px;
+      margin: 10px 0;
+      box-sizing: border-box;
+      border-radius: 8px;
+    }
+    input { border: 1px solid #ccc; }
+    button {
+      background: #55a9f5;
+      color: white;
+      border: none;
+      font-weight: bold;
+    }
+    #message { text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>HOTELIA</h1>
+    <h2>Connexion</h2>
+
+    <form id="loginForm">
+      <input id="email" type="email" placeholder="Adresse e-mail" required>
+      <input id="password" type="password" placeholder="Mot de passe" required>
+      <button type="submit">Se connecter</button>
+    </form>
+
+    <p id="message"></p>
+    <p><a href="inscription.html">Créer un compte</a></p>
+    <p><a href="index.html">Retour à l'accueil</a></p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "COLLE_TA_CLE_API",
+      authDomain: "hotelia-9e7d6.firebaseapp.com",
+      projectId: "hotelia-9e7d6",
+      storageBucket: "hotelia-9e7d6.firebasestorage.app",
+      messagingSenderId: "44753603388",
+      appId: "1:44753603388:web:514f9142e24b5abc63ec39"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const message = document.getElementById("message");
+
+      message.textContent = "Connexion en cours...";
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        message.textContent = "Connexion réussie !";
+      } catch (error) {
+        message.textContent = "Erreur : " + error.message;
+      }
+    });
+  </script>
+</body>
+</html>
